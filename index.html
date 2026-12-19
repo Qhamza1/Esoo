@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لإسراء</title>
+<meta name="theme-color" content="#E4CFA9">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;800&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kraft:#E4CFA9; --kraft2:#D3B88A; --cream:#FBF4E6; --ink:#3A2417; --soft:#7A5C46; --ribbon:#A8232F;
+  --disp:"Aref Ruqaa","Cairo",serif;
+  --head:"Cairo","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,sans-serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .09 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --pat:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><path d='M18 36L11 29A4.6 4.6 0 0 1 18 22.5A4.6 4.6 0 0 1 25 29Z' fill='%23B8935F' opacity='.38'/><circle cx='54' cy='52' r='2.4' fill='%23B8935F' opacity='.45'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,a,.ph,.cover h1{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:focus,a:focus{outline:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--kraft2);color:var(--ink);font:400 18px/1.8 var(--body)}
+body.locked{overflow:hidden}
+.page{max-width:600px;margin:0 auto;min-height:100vh;background-color:var(--kraft);background-image:var(--grain),var(--pat);box-shadow:0 0 0 1px rgba(58,36,23,.18)}
+section{padding:88px 26px}
+h2{font:700 46px/1.3 var(--disp);margin-bottom:36px}
+h3{font-family:var(--head);font-weight:600}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ribbon);outline-offset:3px}
+.btn{font:inherit;font-weight:500;cursor:pointer;border:0;background:var(--ribbon);color:var(--cream);padding:13px 38px;border-radius:999px;box-shadow:0 3px 0 #741621}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #741621}
+.btn.ghost{background:var(--cream);color:var(--ink);box-shadow:0 3px 0 rgba(58,36,23,.35);margin-top:22px}
+
+/* قفل */
+#lock{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+.half{position:absolute;top:0;bottom:0;width:50%;background-color:var(--kraft);background-image:var(--grain),var(--pat);transition:transform 1s cubic-bezier(.7,0,.2,1) .15s}
+.half.l{left:0}.half.r{right:0}
+.half.l::after,.half.r::before{content:"";position:absolute;top:0;bottom:0;width:34px;background:var(--ribbon)}
+.half.l::after{right:0}.half.r::before{left:0}
+.lock-ui{position:relative;width:100%;max-width:380px;transition:opacity .3s ease-out}
+.tag{position:relative;background:var(--cream);border-radius:6px;padding:44px 20px 26px;text-align:center;rotate:-1deg;box-shadow:0 16px 26px -16px rgba(58,36,23,.6),0 0 0 1px rgba(58,36,23,.12)}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--kraft);box-shadow:inset 0 1px 2px rgba(58,36,23,.45)}
+.padlock{display:block;width:54px;height:62px;margin:-4px auto 6px;overflow:visible}
+.shackle{transition:transform .4s ease-out}
+#lock.ok .shackle{transform:translateY(-10px)}
+.tag h1{font:700 36px/1.3 var(--disp)}
+.sub{color:var(--soft);margin-bottom:18px}
+.dials{display:flex;justify-content:center;gap:10px;direction:ltr}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dial button{width:48px;height:36px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dial button:active{background:var(--kraft)}
+.dial svg{width:16px;height:16px}
+.dial .dn svg{transform:rotate(180deg)}
+.dial output{display:block;width:48px;height:64px;font:800 38px/64px var(--head);background:var(--kraft);border-radius:6px;box-shadow:inset 0 2px 4px rgba(58,36,23,.28)}
+#lockMsg{white-space:pre-line;min-height:3.4em;margin-top:16px;color:var(--ribbon);font-size:16px;line-height:1.7}
+#lockHint{white-space:pre-line;color:var(--soft);font-size:15px;margin:2px 0 14px;line-height:1.7}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#lock.opening{pointer-events:none}
+#lock.opening .lock-ui{opacity:0}
+#lock.opening .half.l{transform:translateX(-101%)}
+#lock.opening .half.r{transform:translateX(101%)}
+
+/* غلاف */
+.cover{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:48px}
+.bow{width:128px;height:auto;margin-bottom:4px}
+.cover h1{font:700 clamp(92px,30vw,170px)/1.15 var(--disp);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scribble{display:block;width:min(300px,70%);height:20px;overflow:visible}
+.scribble path{fill:none;stroke:var(--ribbon);stroke-width:3.5;stroke-linecap:round;}
+.line{font-size:22px;color:var(--soft);margin-top:12px}
+.count{position:relative;align-self:flex-start;background:var(--cream);padding:20px 14px 12px;border-radius:4px;margin-top:38px;rotate:-1.2deg;box-shadow:0 10px 18px -12px rgba(58,36,23,.6)}
+.count>div:first-child{font-size:16px;color:var(--soft);padding-inline:6px}
+.units{display:flex;gap:4px;margin-top:6px}
+.units>div{min-width:60px;text-align:center;padding:6px 2px}
+.units b{display:block;font:800 32px/1.3 var(--head);color:var(--ribbon);font-variant-numeric:tabular-nums}
+.units span{font-size:14px}
+.down{display:inline-flex;margin-top:56px;width:46px;height:46px;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:50%}
+.down svg{width:18px;height:18px}
+
+/* تايم لاين */
+.tl{list-style:none;position:relative}
+.tl::before{content:"";position:absolute;inset-inline-start:6px;top:8px;bottom:8px;width:3px;background:var(--ribbon);border-radius:2px}
+.tl li{position:relative;padding-inline-start:38px;padding-bottom:26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;inset-inline-start:0;top:20px;width:15px;height:15px;border-radius:50%;background:var(--cream);border:3px solid var(--ribbon)}
+.tl .c{background:var(--cream);padding:16px 18px;border-radius:4px;box-shadow:0 8px 16px -12px rgba(58,36,23,.6)}
+.tl .d{color:var(--ribbon);font-weight:500;font-size:15px}
+.tl h3{font-size:22px;margin:2px 0 2px}
+.tl p{color:var(--soft)}
+
+/* كروت */
+.loves{display:grid;gap:22px}
+.love{position:relative;background:var(--cream);padding:34px 24px 22px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.love::before{content:"";position:absolute;top:12px;inset-inline-start:14px;width:12px;height:12px;border-radius:50%;background:var(--kraft)}
+.love:nth-child(odd){rotate:-.8deg}.love:nth-child(even){rotate:.9deg}
+.love h3{font:700 28px/1.3 var(--disp);color:var(--ribbon)}
+.love p{color:var(--soft);margin-top:4px}
+
+/* جاليري */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.grid figure{background:var(--cream);padding:9px 9px 10px;position:relative;rotate:-1.6deg;box-shadow:0 12px 20px -14px rgba(58,36,23,.7)}
+.grid figure:nth-child(even){rotate:1.8deg;margin-top:28px}
+.grid figure:nth-child(3n){rotate:-.6deg}
+.grid figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px);margin-top:10px}
+.grid figure::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;margin-left:-27px;background:rgba(168,35,47,.38);rotate:-3deg}
+.ph{aspect-ratio:3/4;background:var(--kraft);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:15px;transition:transform .3s ease-out;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph:active,.ph:hover{transform:scale(1.04)}
+figcaption{text-align:center;font-size:15px;color:var(--soft);margin-top:8px}
+
+/* رسالة */
+.letter{background-color:var(--cream);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,rgba(58,36,23,.14) 41px,rgba(58,36,23,.14) 42px);border-inline-start:3px solid rgba(168,35,47,.55);padding:21px 24px;font:400 25px/42px var(--disp);box-shadow:0 12px 20px -14px rgba(58,36,23,.7)}
+.letter .first{font-weight:700;color:var(--ribbon)}
+#message{text-align:center}
+#message .letter{text-align:start}
+
+/* هدية */
+.surprise{text-align:center}
+.giftbtn{display:block;margin:0 auto;background:none;border:0;cursor:pointer;color:var(--ink);font:inherit;width:min(260px,70%);-webkit-tap-highlight-color:transparent}
+.giftbtn svg{display:block;width:100%;height:auto;overflow:visible}
+.giftbtn span{display:block;margin-top:6px;font:700 24px var(--disp)}
+.giftbtn:disabled{cursor:not-allowed}
+#boxLock{transition:opacity .4s}
+.giftbtn:not(:disabled) #boxLock,.opened #boxLock{opacity:0}
+#lid{transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:0 100%}
+.opened #lid{transform:translate(-8px,-46px) rotate(-14deg)}
+.lockline{white-space:pre-line;margin-top:16px;color:var(--soft);font-size:16px;line-height:1.9;font-variant-numeric:tabular-nums}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s ease-out,opacity .6s ease-out}
+.reveal.open{grid-template-rows:1fr;opacity:1;margin-top:28px}
+.reveal>div{overflow:hidden}
+.player{background:var(--cream);padding:16px;border-radius:6px;box-shadow:0 10px 18px -12px rgba(58,36,23,.6)}
+.player audio{width:100%;accent-color:var(--ribbon)}
+.missing{color:var(--soft)}
+
+.endwrap{padding:16px 26px 64px;text-align:center}
+.end{font:700 32px/1.5 var(--disp);min-height:1.6em}
+footer{direction:ltr;letter-spacing:.04em;padding:40px 26px calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:16px;border-top:1px dashed rgba(58,36,23,.35)}
+.songbtn{position:fixed;z-index:20;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--ribbon);color:var(--cream);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #741621,0 8px 14px -6px rgba(58,36,23,.6)}
+.songbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #741621}
+.songbtn svg{width:20px;height:20px}
+.songbtn .i-play{display:none}
+.songbtn.paused .i-play{display:block}
+.songbtn.paused .i-pause{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media (min-width:640px){section{padding:104px 40px}}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx" aria-hidden="true"></canvas>
+<audio id="unlockSong" preload="auto"></audio>
+<button class="songbtn paused" id="songBtn" type="button" hidden aria-label="شغّلي أو وقّفي الأغنية">
+  <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+</button>
+
+<div id="lock" role="dialog" aria-labelledby="lockTitle">
+  <div class="half l"></div><div class="half r"></div>
+  <div class="lock-ui" id="lockUi">
+    <form class="tag" id="lockForm" novalidate>
+      <svg class="padlock" viewBox="0 0 64 72" aria-hidden="true">
+        <path class="shackle" d="M18 32V22a14 14 0 0 1 28 0v10" fill="none" stroke="#3A2417" stroke-width="5" stroke-linecap="round"/>
+        <rect x="8" y="30" width="48" height="36" rx="6" fill="#A8232F"/>
+        <circle cx="32" cy="46" r="5" fill="#FBF4E6"/><rect x="30" y="48" width="4" height="10" rx="2" fill="#FBF4E6"/>
+      </svg>
+      <h1 id="lockTitle"></h1>
+      <p class="sub" id="lockSub"></p>
+      <div class="dials" id="dials"></div>
+      <p id="lockMsg" role="status" aria-live="polite"></p>
+      <p id="lockHint"></p>
+      <button class="btn" type="submit" id="lockBtn"></button>
+    </form>
+  </div>
+</div>
+
+<main class="page" id="main" hidden>
+  <section class="cover" id="cover">
+    <svg class="bow rv" viewBox="0 0 120 76" aria-hidden="true">
+      <path d="M60 40C40 5 8 8 12 32c3 20 34 16 48 8z" fill="#A8232F"/>
+      <path d="M60 40c20-35 52-32 48-8-3 20-34 16-48 8z" fill="#A8232F"/>
+      <path d="M56 50L38 72l14-3 8-17zM64 50l18 22-14-3-8-17z" fill="#861A25"/>
+      <rect x="49" y="29" width="22" height="22" rx="6" fill="#861A25"/>
+    </svg>
+    <h1 class="rv" id="coverName"></h1>
+    <div class="rv"><svg class="scribble" viewBox="0 0 300 20" aria-hidden="true"><path d="M4 12C50 2 90 20 140 10S230 4 296 12"/></svg></div>
+    <p class="line rv" id="coverLine"></p>
+    <div><button class="btn ghost" id="voiceBtn" hidden></button><audio id="voice" preload="metadata"></audio></div>
+    <div class="count rv" id="count" role="timer" hidden>
+      <div id="cPre"></div>
+      <div class="units">
+        <div><b id="uD">٠</b><span id="lD"></span></div><div><b id="uH">٠٠</b><span id="lH"></span></div>
+        <div><b id="uM">٠٠</b><span id="lM"></span></div><div><b id="uS">٠٠</b><span id="lS"></span></div>
+      </div>
+    </div>
+    <div class="rv"><a class="down" href="#timeline" aria-label="انزلي تحت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </a></div>
+  </section>
+
+  <section id="timeline"><h2 class="rv" id="tlTitle"></h2><ol class="tl" id="tl"></ol></section>
+  <section id="loves"><h2 class="rv" id="lovesTitle"></h2><div class="loves" id="lovesList"></div></section>
+  <section id="gallery"><h2 class="rv" id="galTitle"></h2><div class="grid" id="grid"></div></section>
+  <section id="message">
+    <div class="letter rv" id="msg"></div>
+  </section>
+
+  <section class="surprise" id="surprise">
+    <h2 class="rv" id="surTitle"></h2>
+    <div class="rv">
+      <button class="giftbtn" id="surBtn" disabled aria-expanded="false" aria-controls="surReveal">
+        <svg viewBox="0 0 200 175" aria-hidden="true">
+          <rect x="30" y="86" width="140" height="84" rx="3" fill="#C9A06A" stroke="#3A2417" stroke-width="3"/>
+          <rect x="90" y="86" width="20" height="84" fill="#A8232F"/>
+          <g id="boxLock"><path d="M88 126v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#3A2417" stroke-width="5" stroke-linecap="round"/><rect x="82" y="124" width="36" height="28" rx="5" fill="#3A2417"/><circle cx="100" cy="138" r="4" fill="#FBF4E6"/></g>
+          <g id="lid">
+            <rect x="22" y="58" width="156" height="32" rx="3" fill="#D8B07B" stroke="#3A2417" stroke-width="3"/>
+            <rect x="90" y="58" width="20" height="32" fill="#A8232F"/>
+            <path d="M100 58C82 22 52 30 58 48c4 11 28 13 42 10z" fill="#A8232F" stroke="#3A2417" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M100 58c18-36 48-28 42-10-4 11-28 13-42 10z" fill="#A8232F" stroke="#3A2417" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="100" cy="56" r="8" fill="#861A25" stroke="#3A2417" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <span id="surLabel"></span>
+      </button>
+    </div>
+    <p class="lockline" id="surLock" role="status"></p>
+    <div class="reveal" id="surReveal"><div><div class="player"><audio id="surAudio" controls preload="metadata"></audio><p class="missing" id="surMissing" hidden></p></div></div></div>
+  </section>
+
+  <div class="endwrap"><p class="end" id="end"></p></div>
+  <footer id="footer"></footer>
+</main>
+
+<script>
+const CONFIG = {
+  name: "إسراء",
+  coverLine: "أقل حاجه ممكن اعملهالك يكتكوتي.",
+  countPre: "بقالنا سوا من",
+  countUnits: ["يوم", "ساعة", "دقيقة", "ثانية"],
+
+  lock: {
+    title: "الهدية دي مقفولة",
+    sub: "خمّني الباسورد يا كتكوته، ٤ أرقام",
+    button: "افتحي",
+    code: "0712",
+    wrong: "لأ، جربي تاني ي عيون حموزه.",
+    exact: "أرقام في مكانها الصح: {n}",
+    hints: [
+      { after: 2, text: "تلميح: الباسورد تاريخ، يوم وشهر بس." },
+      { after: 4, text: "تلميح: أول يوم لنا." },
+      { after: 6, text: "تلميح: حصل على سناب." }
+    ],
+    date: { day: 7, month: 12, year: 2026 }   // بداية العداد
+  },
+
+  timelineTitle: "من أول يوم",
+  timeline: [
+    { date: "7 ديسمبر", title: "قبلتي طلب الصداقة علي الاسناب", text: " من هنا بدأت كل حاجه حرفيا." },
+    { date: "10 ديسمبر", title: "أول كلام", text: "علّقت على النيلز بتاعتك يصغنونه ومن هنا عرفنا كل حاجه عن بعض...." },
+    { date: "الاتنين 21 ديسمبر", title: "أول خروجة", text: "بنجهزها سوا جاية قريببب." }
+  ],
+
+  lovesTitle: "حاجات بعشقها فيكي",
+  loves: [
+    { title: "حنيتك", text: "حنينه بشكل مش طبيعي يروح قلبي كلامك طريقتك اسلوبك كل حاجه فيها حنيه عيونك حتي مليانه حنيه وطيبه وبراءه مش طبيعيه بحب حنيتك اوي" },
+    { title: "جمالك", text: "كله كوم بقا وملامحك كوم تاني خالص تحس ربنا ابدع في رسمك ما شاء الله بجد ربنا يحميكي ي روحي من عيون الناس خدودك القمرات دول اللي حرفيا عايز اعضهم من حلاوتهم ولا عيونك اللي نفسي اخطفها واحضنها ولا شفايفك التحفه اللي عاملين زي الفراولايه يكوتي " },
+    { title: "طفولتك", text: " جواكي طفله صغنونه كدا بعشق امها بحبها اوي اوي حابب ضحكتها ورقتها وتعاملها بكل تلقائيه معايا انا وبس حرفيا انتي مش حبيبتي انتي بنتي ونور عيني اللي بشوف بيه انتي بنوتي الصغنونه اللي مقدرش اعيش من غيرها انتي كل الحلو اللي في حياتي يا ايسو يا حبيبت قلب بابي حموزه." }
+  ],
+
+  galleryTitle: "المزه حقي",
+  gallery: [
+    { src: "1.jpg", alt: "إسراء", caption: "" },
+    { src: "2.jpg", alt: "إسراء", caption: "" },
+    { src: "3.jpg", alt: "إسراء", caption: "" },
+    { src: "4.jpg", alt: "إسراء", caption: "" },
+    { src: "5.jpg", alt: "إسراء", caption: "" }
+  ],
+
+  message: [
+    "ل ايسو روح قلبي،",
+    "هتكلم معاكي جد بقا واوعدك اني انا هكون قد الثقه اللي انتي اديتهالي ",
+    "انا هعمل كل اللي اقدر عليه علشان نكون تحت سقف بيت واحد ونجيب اطفال كتيره اوي يتربوا حوالينا.",
+    " انتي اللي هقدر احكيلها عن كل حاجه واشاريكها كل حاجه انتي اللي هتشجعيني ي روحي وانتي اللي هتكوني سندي وكل حاجه وانا قبل ما اكون حبيبك هكون بباكي وروحك وحته منك وصدقيني يا اسراء انتي عمرك يا حبيبتي ما هتهوني عليا ولا عمري هقدر ازعلك لاني بجد بجد بجد بحبك."
+  ],
+  voice: { src: "voice.mp3", label: "اسمعي كلمتين بصوتي", stop: "وقّف" },
+  unlockSong: { src: "song.mp3", volume: 0.8, loop: false },   // الأغنية اللي بتشتغل أول ما الباسورد يتفتح
+
+  surprise: {
+    title: "فيه حاجة كمان",
+    button: "دوسي هنا",
+    audio: "hamza.mp3",
+    missing: "[الريكورد هنا]",
+    unlockAt: [2026, 12, 21, 13, 30],   // سنة, شهر, يوم, ساعة (24), دقيقة — بتوقيت جهازها
+    lockedNote: "بتتفتح يوم الاتنين ٢١ ديسمبر الساعة ١:٣٠ ضهرًا",
+    leftPre: "باقي"
+  },
+  closing: " بحبك يا ايسوو  ",
+
+  footer: "Developed by HAMZA to my moon ESRAA"
+};
+
+const $ = id => document.getElementById(id);
+const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const A = (n, o) => n.toLocaleString("ar-EG", Object.assign({ useGrouping: false }, o));
+
+/* ---------- بناء المحتوى ---------- */
+$("lockTitle").textContent = CONFIG.lock.title;
+$("lockSub").textContent = CONFIG.lock.sub;
+$("lockBtn").textContent = CONFIG.lock.button;
+$("coverName").textContent = CONFIG.name;
+$("coverLine").textContent = CONFIG.coverLine;
+$("tlTitle").textContent = CONFIG.timelineTitle;
+$("lovesTitle").textContent = CONFIG.lovesTitle;
+$("galTitle").textContent = CONFIG.galleryTitle;
+$("surTitle").textContent = CONFIG.surprise.title;
+$("surLabel").textContent = CONFIG.surprise.button;
+$("footer").textContent = CONFIG.footer;
+
+CONFIG.timeline.forEach(t => {
+  const li = mk("li", "rv"), c = mk("div", "c");
+  c.append(mk("div", "d", t.date), mk("h3", null, t.title), mk("p", null, t.text));
+  li.append(c); $("tl").append(li);
+});
+CONFIG.loves.forEach(l => {
+  const c = mk("article", "love rv");
+  c.append(mk("h3", null, l.title), mk("p", null, l.text));
+  $("lovesList").append(c);
+});
+CONFIG.gallery.forEach(g => {
+  const f = mk("figure", "rv"), box = mk("div", "ph"), img = new Image();
+  img.src = g.src; img.alt = g.alt; img.loading = "lazy"; img.decoding = "async";
+  img.addEventListener("error", () => { img.remove(); box.textContent = "[صورة]"; });
+  box.append(img); f.append(box);
+  if (g.caption) f.append(mk("figcaption", null, g.caption));
+  $("grid").append(f);
+});
+CONFIG.message.forEach((line, i) => $("msg").append(mk("p", i === 0 ? "first" : null, line)));
+
+/* ---------- قفل التخمين ---------- */
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
+const CODE = CONFIG.lock.code, vals = Array(CODE.length).fill(0);
+for (let i = 0; i < CODE.length; i++) {
+  const d = mk("div", "dial"), up = mk("button", "up"), dn = mk("button", "dn"), o = mk("output", null, "0");
+  up.type = dn.type = "button"; up.innerHTML = dn.innerHTML = ARROW;
+  up.setAttribute("aria-label", "زوّد الرقم " + (i + 1)); dn.setAttribute("aria-label", "قلّل الرقم " + (i + 1));
+  const set = v => { vals[i] = (v + 10) % 10; o.textContent = vals[i]; };
+  up.addEventListener("click", () => set(vals[i] + 1));
+  dn.addEventListener("click", () => set(vals[i] - 1));
+  o.tabIndex = 0; o.setAttribute("role", "spinbutton"); o.setAttribute("aria-label", "الرقم " + (i + 1));
+  o.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp") { e.preventDefault(); set(vals[i] + 1); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); set(vals[i] - 1); }
+    else if (/^\d$/.test(e.key)) set(+e.key);
+  });
+  d.append(up, o, dn); $("dials").append(d);
+}
+let tries = 0;
+$("lockForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const guess = vals.join("");
+  if (guess === CODE) { unlock(); return; }
+  tries++;
+  const n = [...guess].filter((c, i) => c === CODE[i]).length;
+  $("lockMsg").textContent = CONFIG.lock.wrong + "\n" + CONFIG.lock.exact.replace("{n}", A(n));
+  $("lockHint").textContent = CONFIG.lock.hints.filter(h => tries >= h.after).map(h => h.text).join("\n");
+  const tag = $("lockForm"); tag.classList.remove("shake"); void tag.offsetWidth; tag.classList.add("shake");
+});
+const us = $("unlockSong");
+us.src = CONFIG.unlockSong.src; us.volume = CONFIG.unlockSong.volume; us.loop = CONFIG.unlockSong.loop;
+const sb = $("songBtn");
+let songOk = true;
+us.addEventListener("error", () => { songOk = false; sb.hidden = true; });
+us.addEventListener("play", () => sb.classList.remove("paused"));
+us.addEventListener("pause", () => sb.classList.add("paused"));
+sb.addEventListener("click", () => { if (us.paused) us.play().catch(() => {}); else us.pause(); });
+function unlock() {
+  us.play().catch(() => {});
+  const lock = $("lock");
+  lock.classList.add("ok");
+  setTimeout(() => {
+    $("main").hidden = false;
+    document.body.classList.remove("locked");
+    window.scrollTo(0, 0);
+    lock.classList.add("opening");
+    celebrate(); startReveal(); startCount();
+  }, 650);
+  setTimeout(() => { lock.hidden = true; if (songOk) sb.hidden = false; }, 2000);
+}
+
+/* ---------- ظهور تدريجي ---------- */
+function startReveal() {}
+
+/* ---------- احتفالات ---------- */
+const fx = $("fx"), ctx = fx.getContext("2d");
+let parts = [], raf = 0;
+function sizeFx() { const r = devicePixelRatio || 1; fx.width = innerWidth * r; fx.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+addEventListener("resize", sizeFx); sizeFx();
+const COL = ["#A8232F", "#D9565F", "#F0C9C6", "#3A2417", "#C9A06A", "#FBF4E6"];
+function add(x, y, vx, vy) {
+  parts.push({ x, y, vx, vy, w: 7 + Math.random() * 7, h: 3 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: COL[Math.random() * COL.length | 0], round: Math.random() < .25, life: 0 });
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function burst(x, y, n, spread) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * spread, s = 6 + Math.random() * 9; add(x, y, Math.cos(a) * s, Math.sin(a) * s); }
+}
+function tick() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.y < innerHeight + 30 && p.life < 280);
+  for (const p of parts) {
+    p.vy += .22; p.vx *= .99; p.vy *= .992; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.globalAlpha = Math.min(1, (280 - p.life) / 60);
+    if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.h, 0, 7); ctx.fill(); } else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    ctx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+}
+function celebrate() { burst(innerWidth * .15, innerHeight, 55, 1.1); burst(innerWidth * .85, innerHeight, 55, 1.1); }
+function bigCelebrate() {
+  if (reduce) return;
+  burst(innerWidth * .5, innerHeight * .7, 90, 2.4);
+  let n = 0;
+  const id = setInterval(() => {
+    for (let i = 0; i < 5; i++) add(Math.random() * innerWidth, -10, (Math.random() - .5) * 2, 1 + Math.random() * 2);
+    if (++n > 28) clearInterval(id);
+  }, 90);
+  setTimeout(() => { burst(innerWidth * .2, innerHeight, 50, 1.1); burst(innerWidth * .8, innerHeight, 50, 1.1); }, 700);
+}
+$("coverName").addEventListener("click", e => burst(e.clientX, e.clientY, 40, 6.28));
+
+/* ---------- عداد لايف ---------- */
+function startCount() {
+  const c = CONFIG.lock.date, start = new Date(c.year, c.month - 1, c.day).getTime(), u = CONFIG.countUnits;
+  $("cPre").textContent = CONFIG.countPre;
+  ["lD", "lH", "lM", "lS"].forEach((id, i) => $(id).textContent = u[i]);
+  $("count").hidden = false;
+  const f2 = n => A(n, { minimumIntegerDigits: 2 });
+  function step() {
+    const s = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    $("uD").textContent = A(Math.floor(s / 86400));
+    $("uH").textContent = f2(Math.floor(s % 86400 / 3600));
+    $("uM").textContent = f2(Math.floor(s % 3600 / 60));
+    $("uS").textContent = f2(s % 60);
+  }
+  step(); setInterval(step, 1000);
+}
+
+/* ---------- الصوت ---------- */
+const vo = $("voice"), vb = $("voiceBtn");
+vo.src = CONFIG.voice.src; vb.textContent = CONFIG.voice.label;
+vo.addEventListener("loadedmetadata", () => { vb.hidden = false; });
+vb.addEventListener("click", () => {
+  if (vo.paused) { us.pause(); vo.play().catch(() => {}); vb.textContent = CONFIG.voice.stop; }
+  else { vo.pause(); vb.textContent = CONFIG.voice.label; }
+});
+vo.addEventListener("ended", () => { vb.textContent = CONFIG.voice.label; });
+
+/* ---------- الهدية المقفولة لحد معادها ---------- */
+const sa = $("surAudio");
+sa.src = CONFIG.surprise.audio;
+sa.addEventListener("error", () => { sa.hidden = true; $("surMissing").hidden = false; $("surMissing").textContent = CONFIG.surprise.missing; });
+let opened = false;
+const unlockAt = new Date(...CONFIG.surprise.unlockAt.map((v, i) => i === 1 ? v - 1 : v)).getTime();
+const left = () => unlockAt - Date.now();
+function fmtLeft(ms) {
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), f = n => A(n, { minimumIntegerDigits: 2 });
+  return (d ? A(d) + " يوم  " : "") + f(Math.floor(s % 86400 / 3600)) + ":" + f(Math.floor(s % 3600 / 60)) + ":" + f(s % 60);
+}
+function syncSur() {
+  if (opened) return;
+  const ms = left();
+  $("surBtn").disabled = ms > 0;
+  $("surLock").textContent = ms > 0 ? CONFIG.surprise.lockedNote + "\n" + CONFIG.surprise.leftPre + " " + fmtLeft(ms) : "";
+}
+$("surBtn").addEventListener("click", () => {
+  if (opened || left() > 0) return;
+  opened = true;
+  $("surprise").classList.add("opened");
+  $("surReveal").classList.add("open");
+  $("surBtn").setAttribute("aria-expanded", "true");
+  $("surBtn").disabled = true;
+  bigCelebrate();
+  vo.pause(); us.pause(); vb.textContent = CONFIG.voice.label;
+  sa.play().catch(() => {});
+});
+syncSur(); setInterval(syncSur, 1000);
+
+/* ---------- السطر الأخير ---------- */
+$("end").textContent = CONFIG.closing;
+</script>
+</body>
+</html>
